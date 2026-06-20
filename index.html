@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tebak Buah</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <div class="container glass-panel">
+        
+        <!-- Menu View -->
+        <div id="menu-view">
+            <header>
+                <h1>Pilih Kelas</h1>
+                <p style="margin-top: 15px; font-size: 1.1rem; font-weight: 600; background: #FFEB3B; border: 3px solid #111; padding: 5px 10px; display: inline-block; box-shadow: 3px 3px 0 0 #111;">Pilih tingkat kelas untuk mulai belajar!</p>
+            </header>
+            <main>
+                <div class="menu-grid">
+                    <button class="menu-btn" onclick="openSubjectMenu(1)">Kelas 1</button>
+                    <button class="menu-btn" onclick="openSubjectMenu(2)">Kelas 2</button>
+                    <button class="menu-btn" onclick="openSubjectMenu(3)">Kelas 3</button>
+                    <button class="menu-btn" onclick="openSubjectMenu(4)">Kelas 4</button>
+                    <button class="menu-btn" onclick="openSubjectMenu(5)">Kelas 5</button>
+                    <button class="menu-btn" onclick="openSubjectMenu(6)">Kelas 6</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Subject View -->
+        <div id="subject-view" class="hidden">
+            <header>
+                <h1 style="font-size: 1.8rem;">Pilih Pelajaran</h1>
+                <p style="margin-top: 15px; font-size: 1.1rem; font-weight: 600; background: #FFEB3B; border: 3px solid #111; padding: 5px 10px; display: inline-block; box-shadow: 3px 3px 0 0 #111;">Kelas <span id="selected-class-display">1</span></p>
+            </header>
+            <main>
+                <div class="menu-grid" style="grid-template-columns: 1fr; gap: 1rem;">
+                    <button class="menu-btn" style="background: #2196F3;" onclick="selectSubject('math')">📐 Matematika</button>
+                    <button class="menu-btn" style="background: #E91E63;" onclick="selectSubject('english')">🇬🇧 Bahasa Inggris</button>
+                    <button class="menu-btn" style="background: #FF9800;" onclick="startSubject('fruit')">🍎 Tebak Buah</button>
+                </div>
+                <button class="back-btn" onclick="showMenu()">Kembali</button>
+            </main>
+        </div>
+
+        <!-- Mode View -->
+        <div id="mode-view" class="hidden">
+            <header>
+                <h1 style="font-size: 1.8rem;">Pilih Mode</h1>
+                <p style="margin-top: 15px; font-size: 1.1rem; font-weight: 600; background: #FFEB3B; border: 3px solid #111; padding: 5px 10px; display: inline-block; box-shadow: 3px 3px 0 0 #111;"><span id="selected-subject-display">Matematika</span></p>
+            </header>
+            <main>
+                <div class="menu-grid" style="grid-template-columns: 1fr; gap: 1rem;">
+                    <button class="menu-btn" style="background: #4CAF50;" onclick="startMode('learn')">📖 Belajar Materi</button>
+                    <button class="menu-btn" style="background: #9C27B0;" onclick="startMode('test')">✍️ Latihan Soal</button>
+                </div>
+                <button class="back-btn" onclick="showSubjectMenu()">Kembali</button>
+            </main>
+        </div>
+
+        <!-- Game View -->
+        <div id="game-view" class="hidden">
+            <header>
+                <h1>Tebak Buah!</h1>
+                <div class="score-board">
+                    <span class="level-badge">Level <span id="level">1</span></span>
+                    Skor: <span id="score">0</span>
+                </div>
+            </header>
+
+            <main>
+                <div class="image-container">
+                    <img id="fruit-image" src="" alt="Tebak buah ini" />
+                    <div id="feedback-overlay" class="feedback-overlay hidden">
+                        <span id="feedback-icon"></span>
+                    </div>
+                </div>
+
+                <h2 class="question">Buah apakah ini?</h2>
+
+                <div class="options-grid" id="options-container">
+                    <!-- Buttons will be injected here by JS -->
+                </div>
+                
+                <button class="back-btn" onclick="showSubjectMenu()">Kembali ke Pelajaran</button>
+            </main>
+        </div>
+
+        <!-- Learn View -->
+        <div id="learn-view" class="hidden">
+            <header>
+                <h1>Materi Kelas <span id="learn-class-display">1</span></h1>
+            </header>
+            <main>
+                <div class="learn-content-box" id="learn-content-text">
+                    <!-- Text will be injected here -->
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 1.5rem;">
+                    <button class="back-btn" style="margin-top: 0; padding: 1rem;" onclick="showModeMenu()">Kembali</button>
+                    <button class="submit-btn" style="margin-top: 0; padding: 1rem 2rem; background: #E91E63;" onclick="startMode('test')">Mulai Latihan</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Math View -->
+        <div id="math-view" class="hidden">
+            <header>
+                <h1>Matematika</h1>
+                <div class="score-board">
+                    <span class="level-badge">Kelas <span id="math-class">1</span></span>
+                    Skor: <span id="math-score">0</span>
+                </div>
+            </header>
+
+            <main>
+                <div class="math-question-box">
+                    <h2 class="math-question" id="math-question-text">5 + 3 = ?</h2>
+                </div>
+
+                <div class="math-input-container">
+                    <input type="text" id="math-answer-input" placeholder="Ketik jawabanmu..." autocomplete="off" />
+                    <button class="submit-btn" onclick="checkMathAnswer()">Jawab</button>
+                </div>
+
+                <div id="math-feedback" class="math-feedback hidden">
+                    <p id="math-feedback-text"></p>
+                    <button id="clue-btn" class="clue-btn hidden" onclick="showClue()">💡 Minta Petunjuk</button>
+                    <div id="clue-box" class="clue-box hidden">
+                        <p id="clue-text"></p>
+                    </div>
+                </div>
+                
+                <button class="back-btn" onclick="showModeMenu()">Kembali ke Pilihan Mode</button>
+            </main>
+        </div>
+
+        <!-- English View -->
+        <div id="english-view" class="hidden">
+            <header>
+                <h1>Bahasa Inggris</h1>
+                <div class="score-board">
+                    <span class="level-badge">Kelas <span id="english-class">1</span></span>
+                    Skor: <span id="english-score">0</span>
+                </div>
+            </header>
+
+            <main>
+                <div class="math-question-box">
+                    <h2 class="math-question" style="font-size: 1.8rem;" id="english-question-text">I ___ a student. (am/is/are)</h2>
+                </div>
+
+                <div class="math-input-container">
+                    <input type="text" id="english-answer-input" placeholder="Ketik jawabanmu..." autocomplete="off" />
+                    <button class="submit-btn" onclick="checkEnglishAnswer()">Jawab</button>
+                </div>
+
+                <div id="english-feedback" class="math-feedback hidden">
+                    <p id="english-feedback-text"></p>
+                    <button id="english-clue-btn" class="clue-btn hidden" onclick="showEnglishClue()">💡 Minta Petunjuk</button>
+                    <div id="english-clue-box" class="clue-box hidden">
+                        <p id="english-clue-text"></p>
+                    </div>
+                </div>
+                
+                <button class="back-btn" onclick="showModeMenu()">Kembali ke Pilihan Mode</button>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
